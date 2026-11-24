@@ -254,9 +254,9 @@ function ProjectChart({ data }: { data: ProjectChartData }) {
 // Каждый "реальный" проект имеет свой JSON-файл (сгенерированный Python-скриптом).
 // Для учебных проектов (churn-исходно, marketing) — общий projects.json.
 const PROJECT_DATA_SOURCES: Record<string, { url: string; isSingleFile: boolean }> = {
-  'churn-prediction': { url: '/data/projects.json', isSingleFile: false },
-  'olist-ecommerce-analysis': { url: '/data/olist_results.json', isSingleFile: true },
-  'ab-test-platform': { url: '/data/ab_test_results.json', isSingleFile: true },
+  'churn-prediction': { url: './data/projects.json', isSingleFile: false },
+  'olist-ecommerce-analysis': { url: './data/olist_results.json', isSingleFile: true },
+  'ab-test-platform': { url: './data/ab_test_results.json', isSingleFile: true },
 }
 
 function useProjectChartData(projectId: string) {
@@ -266,7 +266,7 @@ function useProjectChartData(projectId: string) {
   React.useEffect(() => {
     let cancelled = false
     const source = PROJECT_DATA_SOURCES[projectId] ?? {
-      url: '/data/projects.json',
+      url: './data/projects.json',
       isSingleFile: false,
     }
     setData(null)
